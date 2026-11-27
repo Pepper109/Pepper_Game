@@ -122,7 +122,8 @@ void draw() {
   }
   for (Projectile p : projectiles){
     p.display();
-    p.targetShip(p.shipTarget);
+    p.updateTarget();
+    p.moveTO(p.target);
     p.lifetime -= 1;
     if (p.lifetime <= 0){
       p.alive = false;
@@ -148,8 +149,6 @@ void draw() {
   text("Water: " + player2.water,10,200);   
   text("Energy: " + player2.energy,10,180);
   text("Metal: " + player2.metal,10,160);
-  text("Mine Cost: " + mineEnergyCost + " Energy, " + mineMetalCost + " Metal", 10, 40);
-  text("missile Cost: " + missileEnergyCost + " Energy, " + missileMetalCost + " Metal", 10, 20);
 
   circle(400,400, 20);
 
@@ -189,7 +188,7 @@ boolean twoTriggered = false;
 void keyPressed(){
     if (key == ' ' && spaceTriggered == false){
       if (player1.energy >= missileEnergyCost && player1.metal >= missileMetalCost){
-      projectiles.add(new Missile(player1Ship.position.copy(), player2Ship.position.copy(), 0.1, player1Ship.velocity.copy().mult(0.33), 5, 0.1, 280, 1000, player2Ship));
+      projectiles.add(new Missile(player1Ship.position.copy(), player2Ship.position.copy(), player1Ship.velocity.copy().mult(0.33), player2Ship));
       player1.energy -= missileEnergyCost;
       player1.metal -= missileMetalCost;
       spaceTriggered = true;
@@ -210,7 +209,7 @@ void keyPressed(){
 
     if (key == '1' && oneTriggered == false){
       if (player2.energy >= missileEnergyCost && player2.metal >= missileMetalCost){
-      projectiles.add(new Missile(player2Ship.position.copy(), player1Ship.position.copy(), 0.1, player2Ship.velocity.copy().mult(0.33), 5, 0.1, 280, 1000, player1Ship));
+      projectiles.add(new Missile(player2Ship.position.copy(), player1Ship.position.copy(), player2Ship.velocity.copy().mult(0.33), player1Ship));
       player2.energy -= missileEnergyCost;
       player2.metal -= missileMetalCost;
       oneTriggered = true;

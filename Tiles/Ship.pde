@@ -15,8 +15,8 @@ class Ship{
         this.maxhitpoints = 100;
         this.hitpoints =70;
         this.velocity = new PVector(0,0);
-        this.initialMaxVelocity = 2;
-        this.maxVelocity = 2;
+        this.initialMaxVelocity = 4;
+        this.maxVelocity = 4;
         this.initialAcceleration = 0.05;
         this.acceleration = 0.05;
         this.visibilityRange = 7;
