@@ -24,6 +24,7 @@ int mineEnergyCost = 200;
 int mineMetalCost = 200;
 int missileEnergyCost = 300;
 int missileMetalCost = 300;
+int warpCost = 0;
 PVector targetLocation = player1Ship.position.copy();
 
 void setup() {
@@ -172,7 +173,12 @@ Tile getTile(PVector pos){
     return tiles.get(getKey((int)floor(pos.x/tileSize), (int)floor(pos.y/tileSize)));
 }
 
+PVector getPosition(Tile t){
+  return new PVector(t.gridX*tileSize+tileSize/2, t.gridY*tileSize+tileSize/2);
+}
+
 boolean spaceTriggered = false;
+boolean xTriggered = false;
 boolean cTriggered = false;
 boolean wTriggered = false;
 boolean aTriggered = false;
@@ -195,6 +201,19 @@ void keyPressed(){
       print("projectile created");
     }
     }
+
+    if (key == 'x' && xTriggered == false){
+      if (player1.energy >= warpCost){
+        Tile warpTarget = getTile(player1.ship.position).getNearestTileOfTypeWithinDistance(3,5);
+        if (warpTarget != null){
+        player1.energy -= warpCost;
+        player1.ship.position = getPosition(warpTarget);
+        warpTarget.tileType = 4;
+        }
+        xTriggered = true;
+      }
+    }
+
     if (key == 'c' && cTriggered == false){
       Tile c = getTile(player1Ship.position);
       if (player1.energy >= mineEnergyCost && player1.metal >= mineMetalCost && c.modifier == 0){
@@ -269,6 +288,9 @@ void keyPressed(){
 void keyReleased() {
     if (key == ' '){
       spaceTriggered = false;
+    }
+    if (key == 'x'){
+      xTriggered = false;
     }
     if (key == 'c'){
       cTriggered = false;

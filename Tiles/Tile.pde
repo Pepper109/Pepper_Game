@@ -20,18 +20,36 @@ this.id = (gridX+gridY)*(gridX+gridY+1)/2 + gridY;
 this.modifier = 0;
 }
 
-public List<Tile> getTaxiNeighbours(Tile t, int a){
+public List<Tile> getTaxiNeighbours(int a){
     List<Tile> neighbours = new ArrayList<Tile>();
-    for (int i=t.gridX-a;i <= t.gridX+a; i++){
+    for (int i= gridX-a;i <= gridX+a; i++){
         for (int j= gridY-a;  j<= gridY+a; j++){
             if (i < 0 || j < 0 || i >= tileXCount || j >= tileYCount) continue;
             Tile c = tiles.get(getKey(i,j));
-            if (getTaxiDistance(c.gridX, c.gridY, t.gridX, t.gridY) <= a){
+            if (getTaxiDistance(c.gridX, c.gridY, gridX, gridY) <= a){
                 neighbours.add(c);
             }
         }
     }
     return neighbours;
+}
+//integer a denotes type of tile, integer b denotes max search range (in taxi distance).
+public Tile getNearestTileOfTypeWithinDistance(int a , int b){
+    int checkRange = 1;
+    List<Tile> checked = new ArrayList<Tile>();
+    List<Tile> checkList = new ArrayList<Tile>();
+    while (checkRange <= b){
+        checkList = getTaxiNeighbours(checkRange);
+        checkList.removeAll(checked);
+        for (Tile c : checkList){
+            if (c.tileType == a){
+                return c;
+            }
+        }
+        checked = getTaxiNeighbours(checkRange);
+        checkRange += 1;
+    }
+    return null;
 }
 
 int getAliveNeighboursCount(){
@@ -75,6 +93,11 @@ void display(){
         }
         if (tileType == 3){
             image(beam, gridX*tileSize, gridY*tileSize, tileSize, tileSize);
+        }
+        if (tileType == 4){
+            tint(255,100);
+            image(beam, gridX*tileSize, gridY*tileSize, tileSize, tileSize);
+            noTint();
         }
         if (modifier == 1){
             image(mining, gridX*tileSize, gridY*tileSize, tileSize, tileSize);
